@@ -11,9 +11,9 @@ import type { IZRestfulUpdate } from "./restful-update.mjs";
 import type { IZRestfulUpsert } from "./restful-upsert.mjs";
 
 /**
- * A service that conforms to all known restful standards.
+ * A resource client that combines CRUD, upsert, and collection queries.
  *
- * @param T -
+ * @typeParam T -
  *        The type of resource being retrieved or mutated.
  */
 export interface IZRestfulService<T>
@@ -27,13 +27,11 @@ export interface IZRestfulService<T>
     IZDataSource<T> {}
 
 /**
- * A generic implementation of a restful service that assumes all verbs are implemented.
+ * An HTTP-backed client for a collection and its individual resources.
  *
- * This can be used to invoke a service that is only partially implemented.  If your service,
- * for example, is read only, then create, upsert, update, and delete should all return
- * not found or forbidden errors.
+ * Call the methods supported by the server at the configured collection URL.
  *
- * @param T -
+ * @typeParam T -
  *        The type of resource being retrieved or mutated.
  */
 export class ZRestfulService<T> implements IZRestfulService<T> {
@@ -41,15 +39,13 @@ export class ZRestfulService<T> implements IZRestfulService<T> {
    * Initializes a new instance of this object.
    *
    * @param _http -
-   *        The http service to use when invoking the RESTful service.
+   *        The HTTP service that sends the requests.
    * @param _endpointUrl -
-   *        The root url of the endpoint to hit.  This can include params
-   *        to send them with every request, but standard params of page,
-   *        size, search, filter, and sort will be overridden depending on
-   *        which method is being invoked.
+   *        The collection URL, including any shared query parameters.
+   *        Collection queries replace page, size, search, filter, and sort.
    * @param _request -
-   *        The base request to use when constructing requests in the http
-   *        service.
+   *        The optional base request. Use its headers for shared metadata
+   *        such as authorization.
    */
   public constructor(
     private readonly _http: IZHttpService,
@@ -58,20 +54,29 @@ export class ZRestfulService<T> implements IZRestfulService<T> {
   ) {}
 
   /**
-   * Gets the final endpoint for a resource.
+   * Builds the collection or individual resource URL.
    *
    * @param identification -
-   *        The identification of a single resource.  If this is falsy, then
-   *        the entire data scope is used.
+   *        The resource identifier. A falsy value selects the collection URL.
    *
    * @returns
-   *        A url builder that points to the target resource endpoint.
+   *        A URL builder for the selected endpoint.
    */
   public endpoint(identification?: number | string) {
     const url = new ZUrlBuilder().parse(this._endpointUrl);
     return identification ? url.append(`${identification}`) : url;
   }
 
+  /**
+   * Requests the matching resource count with page and size both set to 1.
+   *
+   * @param req -
+   *        The collection query, including search and filters.
+   *
+   * @returns
+   *        A promise that resolves to the response's count field or rejects
+   *        if the request fails.
+   */
   public async count(req: IZDataRequest): Promise<number> {
     const r = new ZHttpRequestBuilder()
       .copy(this._request)
@@ -87,6 +92,16 @@ export class ZRestfulService<T> implements IZRestfulService<T> {
     return page.count;
   }
 
+  /**
+   * Retrieves a page of matching resources.
+   *
+   * @param req -
+   *        The pagination, search, filter, and sort options.
+   *
+   * @returns
+   *        A promise that resolves to the response's data or result array,
+   *        or rejects if the request fails.
+   */
   public async retrieve(req: IZDataRequest): Promise<T[]> {
     const r = new ZHttpRequestBuilder()
       .copy(this._request)
@@ -97,6 +112,7 @@ export class ZRestfulService<T> implements IZRestfulService<T> {
     return page.data ?? page.result;
   }
 
+  /** {@inheritDoc IZRestfulGet.get} */
   public async get(identification: number | string): Promise<T> {
     const url = this.endpoint(identification).build();
     const r = new ZHttpRequestBuilder()
@@ -108,6 +124,7 @@ export class ZRestfulService<T> implements IZRestfulService<T> {
     return data;
   }
 
+  /** {@inheritDoc IZRestfulCreate.create} */
   public async create(body: T): Promise<T> {
     const url = this.endpoint().build();
     const r = new ZHttpRequestBuilder<T>()
@@ -119,6 +136,7 @@ export class ZRestfulService<T> implements IZRestfulService<T> {
     return data;
   }
 
+  /** {@inheritDoc IZRestfulUpsert.upsert} */
   public async upsert(body: T): Promise<T> {
     const url = this.endpoint().build();
     const r = new ZHttpRequestBuilder<T>()
@@ -130,6 +148,17 @@ export class ZRestfulService<T> implements IZRestfulService<T> {
     return data;
   }
 
+  /**
+   * Applies a partial update by sending PATCH to the resource URL.
+   *
+   * @param identification -
+   *        The string or numeric resource identifier.
+   * @param fields -
+   *        The fields to update.
+   *
+   * @returns
+   *        A promise that resolves to the updated resource or rejects if the request fails.
+   */
   public async update(
     identification: number | string,
     fields: Partial<T>,
@@ -144,6 +173,15 @@ export class ZRestfulService<T> implements IZRestfulService<T> {
     return data;
   }
 
+  /**
+   * Deletes a resource by sending DELETE to its URL.
+   *
+   * @param identification -
+   *        The string or numeric resource identifier.
+   *
+   * @returns
+   *        A promise that resolves after deletion or rejects if the request fails.
+   */
   public async delete(identification: number | string): Promise<void> {
     const url = this.endpoint(identification).build();
     const r = new ZHttpRequestBuilder<undefined>()

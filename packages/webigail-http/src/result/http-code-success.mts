@@ -1,6 +1,5 @@
 /**
- * This class of status codes indicates the action requested by
- * the client was received, understood and accepted.
+ * HTTP success status codes (2xx).
  */
 export enum ZHttpCodeSuccess {
   /**
@@ -72,7 +71,7 @@ export enum ZHttpCodeSuccess {
 }
 
 /**
- * Friendly english names of success codes.
+ * English names keyed by HTTP success status code.
  */
 export const ZHttpCodeSuccessNames: Record<ZHttpCodeSuccess, string> = {
   [ZHttpCodeSuccess.OK]: "OK",
@@ -89,7 +88,7 @@ export const ZHttpCodeSuccessNames: Record<ZHttpCodeSuccess, string> = {
 };
 
 /**
- * Friendly english descriptions of success codes.
+ * English descriptions keyed by HTTP success status code.
  */
 export const ZHttpCodeSuccessDescriptions: Record<ZHttpCodeSuccess, string> = {
   [ZHttpCodeSuccess.OK]: "The request was successful.",

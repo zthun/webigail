@@ -1,20 +1,19 @@
 /**
  * A service that can be used to create resources.
  *
- * @param T -
+ * @typeParam T -
  *        The type of resource being created.
  */
 export interface IZRestfulCreate<T> {
   /**
-   * Creates a new entity.
-   *
-   * This uses a POST verb.
+   * Creates a resource by sending POST to the collection URL.
    *
    * @param body -
-   *        The post body that represents the resource to create.
+   *        The resource to create.
    *
    * @returns
-   *        The resource that was created.
+   *        A promise that resolves to the created resource
+   *        or rejects if the request fails.
    */
   create(body: T): Promise<T>;
 }

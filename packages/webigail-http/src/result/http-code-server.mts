@@ -1,14 +1,5 @@
 /**
- * The server failed to fulfil a request.
- *
- * Response status codes beginning with the digit "5" indicate
- * cases in which the server is aware that it has encountered an
- * error or is otherwise incapable of performing the request. Except
- * when responding to a HEAD request, the server should include an entity
- * containing an explanation of the error situation, and indicate whether it
- * is a temporary or permanent condition. Likewise, user agents should
- * display any included entity to the user. These response codes are applicable
- * to any request method.
+ * HTTP server error status codes (5xx).
  */
 export enum ZHttpCodeServer {
   /**
@@ -65,7 +56,7 @@ export enum ZHttpCodeServer {
 }
 
 /**
- * English friendly names of the server codes.
+ * English names keyed by HTTP server status code.
  */
 export const ZHttpCodeServerNames: Record<ZHttpCodeServer, string> = {
   [ZHttpCodeServer.InternalServerError]: "Internal Server Error",
@@ -83,7 +74,7 @@ export const ZHttpCodeServerNames: Record<ZHttpCodeServer, string> = {
 };
 
 /**
- * English friendly names of the server codes.
+ * English descriptions keyed by HTTP server status code.
  */
 export const ZHttpCodeServerDescriptions: Record<ZHttpCodeServer, string> = {
   [ZHttpCodeServer.InternalServerError]:

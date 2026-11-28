@@ -1,10 +1,5 @@
 /**
- * This class of status code indicates the client must take additional action to complete the request.
- *
- * Many of these status codes are used in URL redirection. A user agent may carry out the additional
- * action with no user interaction only if the method used in the second request is GET or HEAD.
- * A user agent may automatically redirect a request. A user agent should detect and intervene
- * to prevent cyclical redirects.
+ * HTTP redirection status codes (3xx).
  */
 export enum ZHttpCodeRedirection {
   /**
@@ -72,7 +67,7 @@ export enum ZHttpCodeRedirection {
 }
 
 /**
- * English friendly names of the redirection codes.
+ * English names keyed by HTTP redirection status code.
  */
 export const ZHttpCodeRedirectionNames: Record<ZHttpCodeRedirection, string> = {
   [ZHttpCodeRedirection.MultipleChoices]: "Multiple Choices",
@@ -87,7 +82,7 @@ export const ZHttpCodeRedirectionNames: Record<ZHttpCodeRedirection, string> = {
 };
 
 /**
- * English friendly descriptions of the redirection codes.
+ * English descriptions keyed by HTTP redirection status code.
  */
 export const ZHttpCodeRedirectionDescriptions: Record<
   ZHttpCodeRedirection,

@@ -1,20 +1,19 @@
 /**
  * A service that can be used to get resources.
  *
- * @param T -
+ * @typeParam T -
  *        The type of resource being retrieved.
  */
 export interface IZRestfulGet<T> {
   /**
-   * Retrieves a single item by it's identification.
-   *
-   * This uses a GET verb.
+   * Retrieves a resource by sending GET to its URL.
    *
    * @param identification -
-   *        The identification of the resource to retrieve.
+   *        The resource identifier.
    *
    * @returns
-   *        The json representation of the entity.
+   *        A promise that resolves to the requested resource
+   *        or rejects if the request fails.
    */
   get(identification: number | string): Promise<T>;
 }

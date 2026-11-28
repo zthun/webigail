@@ -5,12 +5,13 @@ import { ZMimeTypeImage } from "./mime-type-image.mjs";
 import { ZMimeTypeText } from "./mime-type-text.mjs";
 
 /**
- * Mime types for file data.
+ * MIME types for file data.
  */
 export type ZMimeType = ZMimeTypeApplication | ZMimeTypeText | ZMimeTypeImage;
 
 /**
- * A mapping of supported mime types.
+ * A frozen lookup keyed by supported MIME type strings. The empty key
+ * maps to the default text media type.
  */
 export const ZSupportedMimeTypes = Object.freeze({
   ...{ "": "text/plain;charset=ASCII" },

@@ -1,64 +1,47 @@
 import { ZMimeTypeApplication } from "@zthun/webigail-url";
 
 /**
- * Represents an available method for an http invocation.
+ * HTTP methods accepted by a Webigail request.
  */
 export enum ZHttpMethod {
   /**
-   * GET
-   *
-   * Used for reads
+   * Retrieves a representation of a resource.
    */
   Get = "GET",
 
   /**
-   * PUT
-   *
-   * Used for updates and can combine creates.
+   * Creates or replaces a resource.
    */
   Put = "PUT",
 
   /**
-   * POST
-   *
-   * Use for create.
+   * Submits data for the server to process.
    */
   Post = "POST",
 
   /**
-   * DELETE.
-   *
-   * Used for....delete..duh.
+   * Deletes a resource.
    */
   Delete = "DELETE",
 
   /**
-   * PATCH.
-   *
-   * Used for updates but only
-   * partials of objects.
+   * Applies a partial update to a resource.
    */
   Patch = "PATCH",
 
   /**
-   * OPTIONS
-   *
-   * Used to retrieve the available methods and
-   * accessors for a single api.  Normally used
-   * by the browser.
+   * Requests the communication options for a resource.
    */
   Options = "OPTIONS",
 
   /**
-   * HEAD
-   *
-   * Used for metadata.
+   * Requests the headers that a GET would return.
    */
   Head = "HEAD",
 }
 
 /**
- * Represents a http request.
+ * Describes an HTTP request for an {@link IZHttpService}.
  */
 export interface IZHttpRequest<TBody = any> {
   /**
@@ -67,15 +50,12 @@ export interface IZHttpRequest<TBody = any> {
   method: ZHttpMethod;
 
   /**
-   * The url to target.
+   * The URL to request.
    */
   url: string;
 
   /**
-   * The post body.
-   *
-   * Only should really be used for POST style
-   * calls which accept a body.
+   * The optional payload for a method that accepts a request body.
    */
   body?: TBody;
 
@@ -85,19 +65,19 @@ export interface IZHttpRequest<TBody = any> {
   headers?: Record<string, string>;
 
   /**
-   * The timeout before the rest method fails
+   * The requested timeout in milliseconds. The built-in services ignore this field.
    */
   timeout?: number;
 }
 
 /**
- * Represents a builder for an http request.
+ * Builds HTTP requests by setting the method, URL, body, and headers.
  */
 export class ZHttpRequestBuilder<TBody = any> {
   private _request: IZHttpRequest<TBody>;
 
   /**
-   * Duplicates a request, keeping it's structure intact.
+   * Copies a request and clones its headers.
    *
    * The underlying headers will be duplicated, but everything
    * else will be a shallow copy to preserve the body in the
@@ -117,6 +97,8 @@ export class ZHttpRequestBuilder<TBody = any> {
 
   /**
    * Initializes a new instance of this object.
+   *
+   * The initial request uses GET and an empty URL.
    */
   public constructor() {
     this._request = {
@@ -148,7 +130,7 @@ export class ZHttpRequestBuilder<TBody = any> {
   }
 
   /**
-   * Constructs a get request.
+   * Sets the method to GET and clears the body.
    *
    * @returns
    *        This object.
@@ -158,7 +140,10 @@ export class ZHttpRequestBuilder<TBody = any> {
   }
 
   /**
-   * Constructs a post request.
+   * Sets the method to POST and the content type to JSON.
+   *
+   * @param body -
+   *        The optional request payload.
    *
    * @returns
    *        This object.
@@ -168,7 +153,10 @@ export class ZHttpRequestBuilder<TBody = any> {
   }
 
   /**
-   * Constructs a put request.
+   * Sets the method to PUT and the content type to JSON.
+   *
+   * @param body -
+   *        The optional request payload.
    *
    * @returns
    *        This object.
@@ -178,7 +166,7 @@ export class ZHttpRequestBuilder<TBody = any> {
   }
 
   /**
-   * Constructs a delete request.
+   * Sets the method to DELETE and clears the body.
    *
    * @returns
    *        This object.
@@ -188,7 +176,10 @@ export class ZHttpRequestBuilder<TBody = any> {
   }
 
   /**
-   * Constructs a patch request.
+   * Sets the method to PATCH and the content type to JSON.
+   *
+   * @param body -
+   *        The optional request payload.
    *
    * @returns
    *        This object.
@@ -198,7 +189,7 @@ export class ZHttpRequestBuilder<TBody = any> {
   }
 
   /**
-   * Constructs a options request.
+   * Sets the method to OPTIONS and clears the body.
    *
    * @returns
    *        This object.
@@ -208,7 +199,7 @@ export class ZHttpRequestBuilder<TBody = any> {
   }
 
   /**
-   * Constructs a head request.
+   * Sets the method to HEAD and clears the body.
    *
    * @returns
    *        This object.
@@ -218,10 +209,10 @@ export class ZHttpRequestBuilder<TBody = any> {
   }
 
   /**
-   * Sets the url to make the request from.
+   * Sets the target URL.
    *
    * @param url -
-   *        The url to make the request to.
+   *        The target URL.
    *
    * @returns
    *        This object.
@@ -232,7 +223,7 @@ export class ZHttpRequestBuilder<TBody = any> {
   }
 
   /**
-   * Sets the timeout for the url.
+   * Stores a timeout on the request for service implementations that support it.
    *
    * @param ms -
    *        The total number of milliseconds to wait.
@@ -246,7 +237,7 @@ export class ZHttpRequestBuilder<TBody = any> {
   }
 
   /**
-   * Sets the headers.
+   * Replaces the request headers.
    *
    * @param headers -
    *        The headers to set.
@@ -265,7 +256,7 @@ export class ZHttpRequestBuilder<TBody = any> {
    * @param key -
    *        The header key to set.
    * @param value -
-   *        The value to set.
+   *        The value to convert to a string, or null to remove the header.
    *
    * @returns
    *        This object.
@@ -286,7 +277,7 @@ export class ZHttpRequestBuilder<TBody = any> {
    * Sets the content type header.
    *
    * @param type -
-   *        The content mime type.
+   *        The content MIME type.
    *
    * @returns
    *        This object.
@@ -296,7 +287,7 @@ export class ZHttpRequestBuilder<TBody = any> {
   }
 
   /**
-   * Sets the content type to json.
+   * Sets the content type to JSON.
    *
    * @returns
    *        This object.
@@ -318,7 +309,7 @@ export class ZHttpRequestBuilder<TBody = any> {
   }
 
   /**
-   * Returns the constructed request.
+   * Returns a snapshot with cloned headers and the original body reference.
    *
    * @returns
    *        The constructed request.

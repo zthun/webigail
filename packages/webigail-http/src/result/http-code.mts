@@ -25,7 +25,7 @@ import {
 } from "./http-code-success.mjs";
 
 /**
- * Represents a category of http code.
+ * The HTTP status codes defined by the five status enums.
  */
 export type ZHttpCode =
   | ZHttpCodeInformationalResponse
@@ -35,37 +35,37 @@ export type ZHttpCode =
   | ZHttpCodeServer;
 
 /**
- * Represents the category name for an http code.
+ * The display category for an HTTP status code.
  */
 export enum ZHttpCodeCategory {
   /**
-   * Error codes 100-199.
+   * Status codes 100–199.
    */
   InformationalResponse = "Informational Response",
   /**
-   * Error codes 200-299.
+   * Status codes 200–299.
    */
   Success = "Success",
   /**
-   * Error codes 300-399.
+   * Status codes 300–399.
    */
   Redirection = "Redirection",
   /**
-   * Error codes 400-499.
+   * Status codes 400–499.
    */
   Client = "Client Error",
   /**
-   * Error codes 500-599.
+   * Status codes 500–599.
    */
   Server = "Server Error",
 }
 
 /**
- * Represents a classification of severity for a code.
+ * The severity assigned to a status code range.
  */
 export enum ZHttpCodeSeverity {
   /**
-   * Covers information response (100-199) and redirection codes (300-399).
+   * Covers informational responses (100-199) and redirection codes (300-399).
    */
   Info = "info",
   /**
@@ -83,13 +83,13 @@ export enum ZHttpCodeSeverity {
 }
 
 /**
- * Gets the english friendly name of a code.
+ * Gets the English name of a code.
  *
  * @param code -
  *        The code to retrieve the name for.
  *
  * @returns
- *        The english friendly name of a code.
+ *        The mapped English name, or undefined for an unmapped status.
  */
 export function getHttpCodeName(code: ZHttpCode): string {
   return (
@@ -102,13 +102,13 @@ export function getHttpCodeName(code: ZHttpCode): string {
 }
 
 /**
- * Gets the english friendly description of a code.
+ * Gets the English description of a code.
  *
  * @param code -
  *        The code to retrieve the description for.
  *
  * @returns
- *        The english friendly description of a code.
+ *        The mapped English description, or undefined for an unmapped status.
  */
 export function getHttpCodeDescription(code: ZHttpCode) {
   return (
@@ -124,7 +124,7 @@ export function getHttpCodeDescription(code: ZHttpCode) {
  * Gets the severity of a code.
  *
  * @param code -
- *        The severity of a code.
+ *        The HTTP status code to classify.
  *
  * @returns
  *        The severity of a code.
@@ -151,7 +151,7 @@ export function getHttpCodeSeverity(code: ZHttpCode): ZHttpCodeSeverity {
  * Gets the category of a code.
  *
  * @param code -
- *        The category of a code.
+ *        The HTTP status code to classify.
  *
  * @returns
  *        The code category.

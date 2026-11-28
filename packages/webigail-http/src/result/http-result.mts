@@ -2,7 +2,7 @@ import type { ZHttpCode } from "./http-code.mjs";
 import { ZHttpCodeSuccess } from "./http-code-success.mjs";
 
 /**
- * Represents a result from an http request.
+ * The status, headers, and decoded data from an HTTP request.
  */
 export interface IZHttpResult<TResult = any> {
   /**
@@ -11,18 +11,18 @@ export interface IZHttpResult<TResult = any> {
   status: ZHttpCode;
 
   /**
-   * The set of headers that was returned.
+   * The response headers, supplied as a Fetch Headers object by ZHttpService.
    */
   headers: Record<string, any>;
 
   /**
-   * The actual body result of the invocation.
+   * The response body after decoding.
    */
   data: TResult;
 }
 
 /**
- * Represents a builder for an IZHttpResult class.
+ * Builds an HTTP result with a default status of 200 and empty headers.
  */
 export class ZHttpResultBuilder<TData = any> {
   private _result: IZHttpResult<TData>;
@@ -56,7 +56,7 @@ export class ZHttpResultBuilder<TData = any> {
   }
 
   /**
-   * Sets the status code and the english description.
+   * Sets the HTTP status code.
    *
    * @param code -
    *        The code to set.
@@ -73,7 +73,7 @@ export class ZHttpResultBuilder<TData = any> {
    * Sets the return headers.
    *
    * @param headers -
-   *        The headers to set.
+   *        The response headers. Defaults to an empty object.
    *
    * @returns
    *        This object.

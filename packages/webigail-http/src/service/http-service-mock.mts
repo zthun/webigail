@@ -6,8 +6,7 @@ import { ZHttpResultError } from "./http-result-error.mjs";
 import type { IZHttpService } from "./http-service.mjs";
 
 /**
- * Represents a mock http service that can be useful for demos,
- * testing, and pre-api implementations.
+ * Provides in-memory HTTP responses for tests and demos.
  */
 export class ZHttpServiceMock implements IZHttpService {
   private _mapping: {
@@ -19,14 +18,14 @@ export class ZHttpServiceMock implements IZHttpService {
   } = {};
 
   /**
-   * Sets the result of a given endpoint.
+   * Registers or replaces a response for an exact URL and HTTP method.
    *
    * @param endpoint -
    *        The endpoint to set.
    * @param verb -
    *        The endpoint verb to respond to.
    * @param invoke -
-   *        The result method.  If this is falsy, then the endpoint is removed.
+   *        A fixed result or a handler that returns a result or a promise.
    */
   public set<TResult = any>(
     endpoint: string,
@@ -43,14 +42,15 @@ export class ZHttpServiceMock implements IZHttpService {
   }
 
   /**
-   * Invokes the request given the allowed api implementations.
+   * Runs the handler registered for the request URL and method.
    *
    * @param req -
    *        The request that has been made.
    *
    * @returns
-   *        A promise that resolves with the given result if the status code is less than 400.
-   *        Any status code above 400 will result in a rejected promise.
+   *        A promise that resolves for statuses below 400 and rejects for
+   *        statuses of 400 or higher, unregistered requests, or handler errors.
+   *        An unregistered request rejects with status 404.
    */
   public async request<TResult = any, TBody = any>(
     req: IZHttpRequest<TBody>,

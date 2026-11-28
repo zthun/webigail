@@ -1,7 +1,7 @@
 /* cspell:disable */
 
 /**
- * Mime types for text based data.
+ * MIME types for text-based data.
  */
 export enum ZMimeTypeText {
   /**
@@ -21,8 +21,7 @@ export enum ZMimeTypeText {
   EcmaScript = "text/ecmascript",
 
   /**
-   * Hyper Text Markup Language.  Markup language for
-   * web pages.
+   * Hypertext Markup Language for web pages.
    */
   HTML = "text/html",
 
@@ -37,10 +36,7 @@ export enum ZMimeTypeText {
   Plain = "text/plain",
 
   /**
-   * Xtreme Markup Language.
-   *
-   * Superset of HTML.  Bulky, but can
-   * represent anything.
+   * Extensible Markup Language.
    */
   XML = "text/xml",
 }

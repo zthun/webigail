@@ -3,26 +3,29 @@ import { ZFilterSerialize, ZSortSerialize } from "@zthun/helpful-query";
 import { ZUrlBuilder } from "@zthun/webigail-url";
 
 /**
- * Represents a decorator that can build a url for a restful endpoint
- * given an existing base url.
+ * Builds a REST collection URL with pagination, search, filter, and sort.
  */
 export class ZRestfulUrlBuilder {
   private _url: ZUrlBuilder;
 
   /**
    * Initializes a new instance of this object.
+   *
+   * @param baseUrl -
+   *        The collection URL, including any existing query parameters.
    */
   public constructor(baseUrl: string) {
     this._url = new ZUrlBuilder().parse(baseUrl);
   }
 
   /**
-   * Adds the request parameters to the url.
+   * Replaces the collection query parameters using the supplied request.
    *
-   * This will add the page, size, search, filter, and sort parameters to the url if they are defined.
+   * Missing query options clear the corresponding parameters.
    *
    * @param request -
-   *        The request to add to the url.
+   *        The collection query options.
+   *
    * @returns
    *        This object.
    */
@@ -37,9 +40,7 @@ export class ZRestfulUrlBuilder {
   }
 
   /**
-   * Updates the url to optimize to retrieve a count.
-   *
-   * This will add the size and page parameters to the url and remove the sort parameter.
+   * Prepares a count request by setting size and page to 1 and clearing sort.
    *
    * @returns
    *        This object.
@@ -50,10 +51,10 @@ export class ZRestfulUrlBuilder {
   }
 
   /**
-   * Returns the built url.
+   * Builds the collection URL.
    *
    * @returns
-   *      The built url.
+   *        The collection URL string.
    */
   public build(): string {
     return this._url.build();

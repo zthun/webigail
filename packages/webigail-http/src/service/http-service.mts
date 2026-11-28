@@ -10,7 +10,7 @@ import { fromContentType } from "../util/content-type.mjs";
 import { ZHttpResultError } from "./http-result-error.mjs";
 
 /**
- * Represents a service that makes http invocations.
+ * Sends HTTP requests and returns their results.
  */
 export interface IZHttpService {
   /**
@@ -20,9 +20,8 @@ export interface IZHttpService {
    *        The request object to make.
    *
    * @returns
-   *        A promise that resolves the request if a 200 code is returned, or
-   *        rejects if a 400 or 500 code is returned.  The request is
-   *        rerouted if a 300 code is returned.
+   *        A promise that resolves to the status, headers, and response data.
+   *        The implementation determines which results reject the promise.
    */
   request<TResult = any, TBody = any>(
     req: IZHttpRequest<TBody>,
@@ -30,14 +29,23 @@ export interface IZHttpService {
 }
 
 /**
- * Represents an axios based implementation of the http service.
+ * Sends HTTP requests using Fetch and follows redirects.
  */
 export class ZHttpService implements IZHttpService {
   /**
-   * Invokes the request with a real http service.
+   * Sends a request and decodes the response according to its content type.
+   *
+   * Fetch-compatible bodies pass through and other bodies are serialized as
+   * JSON. The request timeout field is ignored.
    *
    * @param req -
-   *        The request information to make.
+   *        The request to send.
+   *
+   * @returns
+   *        A promise that resolves on a 2xx response. Other response statuses
+   *        reject with an error carrying the status, headers, and decoded data.
+   *        Request or decoding failures reject with status 500, or 404 when
+   *        the underlying error code is `ENOTFOUND`.
    */
   public async request<TResult = any, TBody = any>(
     req: IZHttpRequest<TBody>,

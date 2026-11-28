@@ -1,24 +1,19 @@
 /**
  * A restful service that can upsert resources.
  *
- * @param T -
+ * @typeParam T -
  *        The type of resource being created/updated.
  */
 export interface IZRestfulUpsert<T> {
   /**
-   * Creates a new entity or updates an existing entity.
-   *
-   * This is determined by the body parameters on whether
-   * or not an entity already exists.
-   *
-   * This uses the PUT verb.
+   * Sends PUT to the collection URL to create or update a resource.
    *
    * @param body -
-   *        The post body that represents the resource to create
-   *        or update.
+   *        The resource the server should create or update.
    *
    * @returns
-   *        The resource that was created or updated.
+   *        A promise that resolves to the created or updated resource
+   *        or rejects if the request fails.
    */
   upsert(body: T): Promise<T>;
 }

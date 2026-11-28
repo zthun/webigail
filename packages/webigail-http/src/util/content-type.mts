@@ -1,8 +1,15 @@
 /**
- * A helper method that takes an HTTP Fetch Response and converts the body data based on its
- * content type.
+ * Reads a Fetch response body using its Content-Type header.
  *
- * This will favor a blob as the default type.
+ * JSON and +json responses use json(), multipart/form-data uses formData(),
+ * and text and +xml responses use text(). Other responses use blob().
+ *
+ * @param res -
+ *        The response whose body will be consumed.
+ *
+ * @returns
+ *        A promise that resolves to the decoded data or rejects if reading
+ *        or decoding the body fails.
  */
 export function fromContentType(res: Response): Promise<any> {
   const contentType = res.headers.get("content-type");

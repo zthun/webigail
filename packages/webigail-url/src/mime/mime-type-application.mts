@@ -1,7 +1,7 @@
 /* cspell:disable */
 
 /**
- * Application mime types.
+ * Application MIME types.
  */
 export enum ZMimeTypeApplication {
   /**

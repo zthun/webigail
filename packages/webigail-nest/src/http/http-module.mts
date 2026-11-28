@@ -9,7 +9,10 @@ const ZHttpServiceProvider = {
 };
 
 /**
- * A module that provides http services.
+ * Registers a Fetch-backed HTTP service for NestJS dependency injection.
+ *
+ * Import this module to inject the service by {@link ZHttpServiceToken}
+ * or by the ZHttpService class.
  */
 @Module({
   providers: [ZHttpServiceProvider, ZHttpService],

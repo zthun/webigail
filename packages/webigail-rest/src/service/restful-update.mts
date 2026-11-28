@@ -1,22 +1,21 @@
 /**
  * A restful service that can update resources.
  *
- * @param T -
+ * @typeParam T -
  *        The type of resource being updated.
  */
 export interface IZRestfulUpdate<T> {
   /**
-   * Partially updates an existing resource entity.
-   *
-   * This uses the PATCH verb.
+   * Applies a partial update by sending PATCH to the resource URL.
    *
    * @param identification -
-   *        The identification of the resource to update.
+   *        The resource identifier.
    * @param fields -
-   *        The partial fields to update.
+   *        The fields to update.
    *
    * @returns
-   *        The resource that was updated.
+   *        A promise that resolves to the updated resource
+   *        or rejects if the request fails.
    */
   update(identification: string, fields: Partial<T>): Promise<T>;
 }

@@ -4,11 +4,11 @@ import { ZSupportedMimeTypes } from "../mime/mime-type.mjs";
 import { ZMimeTypeApplication } from "../mime/mime-type-application.mjs";
 
 /**
- * Represents information about a data url.
+ * The media type, encoding, and decoded data of a data URL.
  */
 export interface IZDataUrlInfo {
   /**
-   * The content information mime type.
+   * The MIME type and any media type parameters.
    */
   mimeType: string;
 
@@ -24,8 +24,7 @@ export interface IZDataUrlInfo {
 }
 
 /**
- * Represents an object that is helpful in building a data url with support
- * for data encoding.
+ * Builds and parses data URLs using UTF-8 text and optional Base64 encoding.
  */
 export class ZDataUrlBuilder {
   /**
@@ -45,13 +44,20 @@ export class ZDataUrlBuilder {
   }
 
   /**
-   * Parses an existing data url and sets all properties.
+   * Resets the builder and reads a data URL.
+   *
+   * An unsupported MIME type becomes application/octet-stream. A missing
+   * data prefix, missing comma, or invalid Base64 payload leaves the
+   * buffer empty.
    *
    * @param url -
-   *        The url to parse.
+   *        The data URL to parse.
    *
    * @returns
    *        This object.
+   *
+   * @throws
+   *        A URIError for an invalid percent-encoded payload.
    */
   public parse(url: string): this {
     this._data = {
@@ -110,10 +116,10 @@ export class ZDataUrlBuilder {
   }
 
   /**
-   * Sets the mime type.
+   * Sets the MIME type.
    *
    * @param type -
-   *        The mime type.
+   *        The MIME type.
    *
    * @returns
    *        This object.
@@ -127,8 +133,8 @@ export class ZDataUrlBuilder {
    * Sets the data buffer.
    *
    * @param data -
-   *        The data to set.  If you pass a raw string, then the input encoding
-   *        is expected to be utf8.
+   *        The text to encode as UTF-8 or the byte array to store directly.
+   *
    * @returns
    *        This object.
    */
@@ -139,10 +145,7 @@ export class ZDataUrlBuilder {
   }
 
   /**
-   * Sets the output encoding.
-   *
-   * If you output encode the data as utf8, then it will be properly
-   * escaped.
+   * Chooses Base64 or percent-encoded UTF-8 output.
    *
    * @param encoding -
    *        The output encoding.
@@ -156,9 +159,14 @@ export class ZDataUrlBuilder {
   }
 
   /**
-   * Builds the url string and returns it.
+   * Decodes the buffer as UTF-8 and builds the data URL.
    *
-   * @returns The url string.
+   * @returns
+   *        The serialized data URL.
+   *
+   * @throws
+   *        An InvalidCharacterError when Base64 output is selected and
+   *        the decoded text contains a character outside Latin-1.
    */
   public build(): string {
     const protocol = "data";
@@ -183,9 +191,10 @@ export class ZDataUrlBuilder {
   }
 
   /**
-   * Gets the current information about the url being built.
+   * Returns a snapshot of the current data URL information.
    *
-   * @returns The current information about the url being built.
+   * @returns
+   *        The media type, encoding, and a copy of the buffer.
    */
   public info(): IZDataUrlInfo {
     const other = { ...this._data };

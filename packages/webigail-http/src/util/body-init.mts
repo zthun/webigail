@@ -1,14 +1,12 @@
 /**
- * A method that determines if an object conforms to a Request BodyInit shape.
- *
- * See the BodyInit interface for more information about the possible
- * shapes.
+ * Checks whether a request payload can pass through without JSON serialization.
  *
  * @param obj -
  *        The object to test.
  *
  * @returns
- *        True if obj is a BodyInit shape, false otherwise.
+ *        True for null, undefined, strings, Blob, ArrayBuffer, array buffer
+ *        views, FormData, URLSearchParams, and ReadableStream values.
  */
 export function isBodyInit(obj: any): obj is BodyInit {
   return (
@@ -24,18 +22,18 @@ export function isBodyInit(obj: any): obj is BodyInit {
 }
 
 /**
- * A helper method that converts an object to a BodyInit.
- *
- * If obj is not a BodyInit supported object, then it will
- * simply be converted to JSON.
+ * Converts a request payload to a Fetch body.
  *
  * @param obj -
  *        The object to convert.
  *
  * @returns
- *        Obj as a body init serialization.  If obj is not
- *        compatible with a BodyInit shape, then it is converted
- *        to JSON.
+ *        The original value when {@link isBodyInit} accepts it, or the
+ *        result of JSON.stringify otherwise.
+ *
+ * @throws
+ *        A TypeError when JSON serialization fails, for example on a
+ *        circular reference.
  */
 export function toBodyInit(obj: any): BodyInit {
   return isBodyInit(obj) ? obj : JSON.stringify(obj);

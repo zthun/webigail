@@ -1,9 +1,5 @@
 /**
- * This class of status code is intended for situations in which the error seems to have been caused by the client.
- *
- * Except when responding to a HEAD request, the server should include an entity containing an explanation
- * of the error situation, and whether it is a temporary or permanent condition. These status codes are applicable
- * to any request method. User agents should display any included entity to the user.
+ * HTTP client error status codes (4xx).
  */
 export enum ZHttpCodeClient {
   /**
@@ -177,7 +173,7 @@ export enum ZHttpCodeClient {
 }
 
 /**
- * English friendly names of the codes.
+ * English names keyed by HTTP client status code.
  */
 export const ZHttpCodeClientNames: Record<ZHttpCodeClient, string> = {
   [ZHttpCodeClient.BadRequest]: "Bad Request",
@@ -213,7 +209,7 @@ export const ZHttpCodeClientNames: Record<ZHttpCodeClient, string> = {
 };
 
 /**
- * English friendly descriptions of HttpClientCodes
+ * English descriptions keyed by HTTP client status code.
  */
 export const ZHttpCodeClientDescriptions: Record<ZHttpCodeClient, string> = {
   [ZHttpCodeClient.BadRequest]: "A bad request was sent.",

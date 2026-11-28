@@ -2,11 +2,11 @@ import { sortBy, trim, trimEnd, trimStart } from "lodash-es";
 import URLParse from "url-parse";
 
 /**
- * Represents information about a url.
+ * The components of a URL managed by ZUrlBuilder.
  */
 export interface IZUrlInfo {
   /**
-   * The protocol for the url.
+   * The protocol for the URL.
    */
   protocol: string;
 
@@ -31,10 +31,7 @@ export interface IZUrlInfo {
   port?: number;
 
   /**
-   * A list of current paths.
-   *
-   * You can always get the full path using
-   * path.join('/')
+   * The path segments, joined with slashes when serialized.
    */
   path: string[];
 
@@ -44,13 +41,13 @@ export interface IZUrlInfo {
   hash?: string;
 
   /**
-   * The key value params.
+   * The list of query parameters in insertion order.
    */
   params: Array<{ key: string; val: string }>;
 }
 
 /**
- * The api to target for YouTube.
+ * The API to target for YouTube.
  */
 export enum ZYouTubeApi {
   /**
@@ -64,23 +61,23 @@ export enum ZYouTubeApi {
 }
 
 /**
- * Represents an object that is helpful in building a url.
+ * Builds a URL from its components and can initialize them from a URL string.
  */
 export class ZUrlBuilder {
   /**
-   * The url to the gravatar api.
+   * The URL to the gravatar API.
    */
   public static UrlGravatar = "https://s.gravatar.com/avatar";
 
   /**
-   * The url to github.
+   * The URL to GitHub.
    *
    * Mostly use to reference source code.
    */
   public static UrlGithub = "https://github.com";
 
   /**
-   * The url to youtube.
+   * The URL to youtube.
    *
    * This is mostly used to embed videos.
    */
@@ -102,7 +99,7 @@ export class ZUrlBuilder {
   /**
    * Gets whether the given protocols default port is port.
    *
-   * The main purpose of this method is to determine if a url requires
+   * The main purpose of this method is to determine if a URL requires
    * a port section.  Therefore, there are some special behaviors which may
    * not be obvious:
    *
@@ -130,7 +127,7 @@ export class ZUrlBuilder {
   }
 
   /**
-   * The representation of the url object.
+   * The representation of the URL object.
    */
   private readonly _url: IZUrlInfo;
 
@@ -138,9 +135,9 @@ export class ZUrlBuilder {
    * Initializes a new instance of this object.
    *
    * @param protocol -
-   *        The protocol to use.
+   *        The scheme. Defaults to http.
    * @param hostname -
-   *        The hostname to connect with.
+   *        The host name. Defaults to localhost.
    */
   public constructor(protocol = "http", hostname = "localhost") {
     this._url = {
@@ -153,10 +150,11 @@ export class ZUrlBuilder {
   }
 
   /**
-   * Fills the information from the current location data.
+   * Copies the scheme, host, path, port, and hash from a browser location
+   * and appends its query parameters.
    *
    * @param loc -
-   *        The optional location object to populate with.
+   *        The browser location to read.
    *
    * @returns
    *        This object.
@@ -182,17 +180,12 @@ export class ZUrlBuilder {
   }
 
   /**
-   * Fills the information for an api path call.
-   *
-   * This is a combination of location, hash with an empty string, and an
-   * append of the basePath.
+   * Builds from a browser location, clears the hash, and replaces the path.
    *
    * @param loc -
-   *        The optional location object to populate with.
+   *        The browser location to read.
    * @param basePath -
-   *        The basePath for the api.  Generally, it's best to
-   *        just keep this as api and have your server accept
-   *        this path.
+   *        The replacement path. Defaults to api.
    *
    * @returns
    *        This object.
@@ -202,17 +195,16 @@ export class ZUrlBuilder {
   }
 
   /**
-   * Parses an existing url and sets all properties.
+   * Parses a URL, replacing its components and appending its query parameters.
    *
    * If you give this a path without the protocol and hostname, then it will
    * automatically append the protocol and host of the browser window if it
    * exists.
    *
-   * This method sets all the properties so if you need to modify the url before
-   * parsing it, it is best to always call this method first.
+   * Use clearParams() before parsing to start with an empty query.
    *
    * @param url -
-   *        The url to parse.
+   *        The URL to parse.
    *
    * @returns
    *        This object.
@@ -236,12 +228,12 @@ export class ZUrlBuilder {
   }
 
   /**
-   * Sets the url for a user gravatar.
+   * Sets the URL for a user gravatar.
    *
    * @param hash -
-   *        The md5 email hash.
+   *        The precomputed email hash for the avatar.
    * @param size -
-   *        The dimensional size of the gravatar image.
+   *        The image size in pixels.
    *
    * @returns
    *        This object.
@@ -254,49 +246,49 @@ export class ZUrlBuilder {
   }
 
   /**
-   * Sets the route to be the root of github.
+   * Sets the route to be the root of GitHub.
    *
    * @returns
-   *      This object.
+   *        This object.
    */
   public github(): this;
 
   /**
-   * Sets the route to be a user or organizations github page.
+   * Sets the route to be a user or organizations GitHub page.
    *
-   * @param scope
+   * @param scope -
    *        The target user or organization.
    *
    * @returns
-   *      This object.
+   *        This object.
    */
   public github(scope: string): this;
 
   /**
-   * Sets the route to be a user or organizations github
+   * Sets the route to be a user or organizations GitHub
    * project page.
    *
-   * @param scope
+   * @param scope -
    *        The target user or organization.
-   * @param project
+   * @param project -
    *        The target project.
    *
    * @returns
-   *      This object.
+   *        This object.
    */
   public github(scope: string, project: string): this;
 
   /**
-   * Sets the route to be a user or organizations github
+   * Sets the route to be a user or organizations GitHub
    * project page.
    *
-   * @param scope
+   * @param scope -
    *        The target user or organization.
-   * @param project
+   * @param project -
    *        The target project.
    *
    * @returns
-   *      This object.
+   *        This object.
    */
   public github(scope?: string, project?: string): this {
     let current = this.clearParams()
@@ -313,11 +305,11 @@ export class ZUrlBuilder {
   }
 
   /**
-   * Sets the url for a target video on YouTube.
+   * Sets the URL for a target video on YouTube.
    *
    * @param api -
-   *        The target api.  If this is watch, then
-   *        it will be a target link to a youTube url.
+   *        The target API.  If this is watch, then
+   *        it will be a target link to a youTube URL.
    *        If this is embed, then it will be a target
    *        link that can be put into an iframe for
    *        embedded youtube videos.
@@ -330,7 +322,7 @@ export class ZUrlBuilder {
   public youTube(api: ZYouTubeApi, id: string): this;
 
   /**
-   * Sets the url to the base YouTube domain.
+   * Sets the URL to the base YouTube domain.
    *
    * @returns
    *        This object.
@@ -338,18 +330,16 @@ export class ZUrlBuilder {
   public youTube(): this;
 
   /**
-   * Sets the url target to something on YouTube.
+   * Sets the URL target to something on YouTube.
    *
    * @param api -
-   *        The supported api.
+   *        The supported API.
    * @param id -
-   *        The id of the video.  If api is set,
+   *        The id of the video.  If API is set,
    *        then this parameter is required.
    *
    * @returns
-   *        The url for YouTube.  If you set the api and
-   *        id, then the url will be targeted to a specific video,
-   *        otherwise, the base domain url of YouTube will be returned.
+   *        This builder, configured for a video or the YouTube home page.
    */
   public youTube(api?: ZYouTubeApi, id?: string) {
     let current = this.parse(ZUrlBuilder.UrlYouTube);
@@ -516,9 +506,7 @@ export class ZUrlBuilder {
   }
 
   /**
-   * Adds a search parameter.
-   *
-   * This version assumes that value is not null.
+   * Appends a query parameter. Existing values with the same key are kept.
    *
    * @param key -
    *        The parameter key.
@@ -534,13 +522,15 @@ export class ZUrlBuilder {
   }
 
   /**
-   * Removes all duplicate params and adds one with the key to the value.
+   * Replaces all values for a query parameter.
    *
    * @param key -
    *        The parameter key that can have only one.
    * @param val -
-   *        The parameter value.  If this is falsy, then
-   *        the key is deleted.
+   *        The replacement value. Omit it or pass an empty string to clear the key.
+   *
+   * @returns
+   *        This object.
    */
   public onlyParam(key: string, val?: string): this {
     this._url.params = this._url.params.filter((p) => p.key !== key);
@@ -548,7 +538,7 @@ export class ZUrlBuilder {
   }
 
   /**
-   * Removes all params.
+   * Removes all query parameters.
    *
    * @returns
    *        This object.
@@ -562,7 +552,7 @@ export class ZUrlBuilder {
    * Adds a page param.
    *
    * @param page -
-   *        The page param to add.  If this null, undefined,
+   *        The page param to add.  If this is null, undefined,
    *        or less than 1, then any page param is deleted.
    *
    * @returns
@@ -611,7 +601,7 @@ export class ZUrlBuilder {
    *
    * @param filter -
    *        The filter param to add.  If this is null, undefined,
-   *        or empty, then any filter param is deleted.
+   *        or empty, then the parameter is removed.
    *
    * @returns
    *        This object.
@@ -625,7 +615,7 @@ export class ZUrlBuilder {
    *
    * @param sort -
    *        The sort param to add.  If this is null, undefined,
-   *        or empty, then any filter param is deleted.
+   *        or empty, then the parameter is removed.
    *
    * @returns
    *        This object.
@@ -635,10 +625,14 @@ export class ZUrlBuilder {
   }
 
   /**
-   * Builds the url string and returns it.
+   * Builds the URL with query keys sorted and query values percent-encoded.
+   * The query string is prefixed with /?.
    *
    * @returns
-   *        The url string.
+   *        The serialized URL.
+   *
+   * @throws
+   *        A URIError if a query value contains an unpaired UTF-16 surrogate.
    */
   public build(): string {
     const search = sortBy(this._url.params, (p) => p.key)
@@ -686,9 +680,10 @@ export class ZUrlBuilder {
   }
 
   /**
-   * Gets the current information about the uri being built.
+   * Returns a copy of the components currently held by the builder.
    *
-   * @returns The current uri information.
+   * @returns
+   *        A copy of the current URL information.
    */
   public info(): IZUrlInfo {
     return JSON.parse(JSON.stringify(this._url));

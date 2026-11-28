@@ -1,7 +1,7 @@
 /* cspell:disable */
 
 /**
- * Mime types for images.
+ * MIME types for images.
  */
 export enum ZMimeTypeImage {
   /**

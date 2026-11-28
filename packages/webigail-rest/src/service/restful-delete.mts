@@ -3,12 +3,13 @@
  */
 export interface IZRestfulDelete {
   /**
-   * Deletes a resource entity.
-   *
-   * This uses the DELETE verb.
+   * Deletes a resource by sending DELETE to its URL.
    *
    * @param identification -
-   *        The identification of the resource to delete.
+   *        The resource identifier.
+   *
+   * @returns
+   *        A promise that resolves after deletion or rejects if the request fails.
    */
   delete(identification: string): Promise<void>;
 }
