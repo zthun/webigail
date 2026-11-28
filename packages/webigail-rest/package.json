@@ -1,6 +1,6 @@
 {
   "name": "@zthun/webigail-rest",
-  "version": "5.1.0",
+  "version": "5.1.1",
   "description": "Helpful services for querying rest services based on specific standards.",
   "author": "Anthony Bonta",
   "license": "MIT",
@@ -27,8 +27,8 @@
   "dependencies": {
     "@zthun/helpful-fn": "^11.0.1",
     "@zthun/helpful-query": "^11.0.1",
-    "@zthun/webigail-http": "^5.1.0",
-    "@zthun/webigail-url": "^5.1.0"
+    "@zthun/webigail-http": "^5.1.1",
+    "@zthun/webigail-url": "^5.1.1"
   },
   "devDependencies": {
     "@zthun/janitor-ts-config": "^21.2.8",
