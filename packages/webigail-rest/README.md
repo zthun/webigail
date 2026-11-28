@@ -1,66 +1,61 @@
 # Webigail REST
 
-This package contains services and classes that help with querying REST services
-based on specific standards.
-
-## Build Status
+Query and mutate resources through an injected HTTP service. Use this package
+when your API accepts Webigail’s collection query parameters and response
+shapes.
 
 [![CircleCI](https://dl.circleci.com/status-badge/img/gh/zthun/webigail/tree/latest.svg?style=shield)](https://dl.circleci.com/status-badge/redirect/gh/zthun/webigail/tree/latest)
 
-## Usage
-
-Webigail is built in TypeScript and exports both ESM and CJS modules.
+## Installation
 
 ```sh
-# NPM
-npm install @zthun/webigail-rest
+# npm
+npm install @zthun/webigail-rest @zthun/webigail-http
+
 # Yarn
-yarn add @zthun/webigail-rest
+yarn add @zthun/webigail-rest @zthun/webigail-http
 ```
 
+The package includes ES modules, CommonJS modules, and TypeScript declarations.
+The example uses Webigail HTTP as the transport.
+
+## Usage
+
+Construct a service with the collection URL. This example assumes an API that
+returns a `count` field for count requests and a `data` or `result` array for
+collection pages. Single-resource reads and writes return the resource body.
+
 ```ts
-import { ZDataRequestBuilder } from "@zthun/helpful-query";
 import { ZHttpService } from "@zthun/webigail-http";
 import { ZRestfulService } from "@zthun/webigail-rest";
 
-const endpoint = "https://pokeapi.co/api/v2/pokemon-species";
-const service = new ZRestfulService(new ZHttpService(), endpoint);
+interface Product {
+  id: string;
+  name: string;
+}
 
-// Note that the following two requests expect the result from the
-// API to be in the form of { count, data } or { count, result }.
-// Counts the resources that match the request - uses the GET verb
-service
-  .count(new ZDataRequestBuilder().search("bulbasaur").build())
-  .then((count) => console.log(count));
-// Gets a page of resources - uses the GET verb
-service
-  .request(new ZDataRequestBuilder().page(1).size(50).build())
-  .then((page) => console.log(page));
+const products = new ZRestfulService<Product>(
+  new ZHttpService(),
+  "https://api.example.com/products",
+);
 
-// Gets a single resource - uses the GET verb
-service.get("ditto").then((ditto) => console.log(ditto));
+const count = await products.count({ search: "notebook" });
+const page = await products.retrieve({ page: 1, size: 20 });
+const product = await products.get("p1");
 
-// Note: The Pokémon API is read-only, but these calls would still invoke the
-// endpoint with the given verbs. They would fail with 404s, but
-// they are here to illustrate the usage of a full REST service. These calls
-// also assume that the services return the data that was mutated.
-// Delete is assumed to return 204 - No Content if successful.
-
-// Creates a new resource - uses the POST verb
-service
-  .create({ name: "not-really-a-pokemon" })
-  .then((created) => console.log(created));
-// Upsert a resource - creates it if it doesn't exist, updates it if it does
-// Uses the PUT verb
-service
-  .upsert({ id: "missing-no", name: "MissingNo" })
-  .then((upserted) => console.log(upserted));
-// Updates a resource - uses the PATCH verb
-service
-  .update("pikachu", { name: "Pika-who?" })
-  .then((updated) => console.log(updated));
-// Deletes a resource - uses the DELETE verb
-service
-  .delete("pikachu")
-  .then(() => console.log("Pikachu has fainted from existence"));
+await products.create({ id: "p2", name: "Notebook" });
+await products.upsert({ id: "p2", name: "Lined notebook" });
+await products.update("p2", { name: "Plain notebook" });
+await products.delete("p2");
 ```
+
+`count` sets page and size to 1, clears sort, and keeps the search and filter
+criteria. `retrieve` sends the supplied query options and returns the array from
+the response. The server decides how to apply those options.
+
+## Features
+
+| Feature                                      | Description                                               |
+| -------------------------------------------- | --------------------------------------------------------- |
+| [Resource services](./src/service/README.md) | Query collections and perform CRUD and upsert operations. |
+| [Collection URLs](./src/url/README.md)       | Serialize pagination, searches, filters, and sorting.     |

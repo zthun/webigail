@@ -1,80 +1,64 @@
 # Webigail URL
 
-It's easy to make mistakes when making REST invocations and public API calls.
-Webigail solves this by using the builder pattern to construct a full URL given
-different parts of a URI.
-
-## Build Status
+Build and parse URLs and text-based data URLs. Use the builders to set URL
+components, add query parameters, and generate links to common services.
 
 [![CircleCI](https://dl.circleci.com/status-badge/img/gh/zthun/webigail/tree/latest.svg?style=shield)](https://dl.circleci.com/status-badge/redirect/gh/zthun/webigail/tree/latest)
 
-## Usage
-
-Webigail is built in TypeScript and exports both ESM and CJS modules.
+## Installation
 
 ```sh
-# NPM
+# npm
 npm install @zthun/webigail-url
+
 # Yarn
 yarn add @zthun/webigail-url
 ```
+
+The package includes ES modules, CommonJS modules, and TypeScript declarations.
+The data URL builder uses `TextEncoder`, `TextDecoder`, `atob`, and `btoa`. The
+`location()` and `api()` helpers take a browser `Location`.
+
+## Usage
 
 ```ts
 import { ZUrlBuilder } from "@zthun/webigail-url";
 
 const url = new ZUrlBuilder()
   .protocol("https")
-  .hostname("zthunworks.com")
-  .subdomain("webigail")
+  .hostname("example.com")
+  .subdomain("api")
+  .path("products")
+  .param("search", "lined notebook")
   .build();
+// https://api.example.com/products/?search=lined%20notebook
 
-// Outputs https://webigail.zthunworks.com
-console.log(url);
-```
-
-There are also some utility functions for common use cases.
-
-```ts
-import { ZUrlBuilder } from "@zthun/webigail-url";
-
-// Note: Browser only unless you're using jsdom in Node.js. Outputs the current
-// browser location with /api appended to it.
-const locationUrl = new ZUrlBuilder().location(location).path("/api").build();
-console.log(url);
-
-// URL for a person's Gravatar, if one exists.
-const avatar = new ZUrlBuilder()
-  .gravatar(md5("john-doe@gmail.com"), 256)
-  .build();
-console.log(avatar);
-
-// https://github.com
-const github = new ZUrlBuilder().github().build();
-// https://github.com/zthun
-const scopeGithub = new ZUrlBuilder().github("zthun").build();
+const project = new ZUrlBuilder().github("zthun", "webigail").build();
 // https://github.com/zthun/webigail
-const projectGithub = new ZUrlBuilder().github("zthun", "webigail").build();
 
-// Outputs the existing pieces of the URL.
-const existingInfo = new ZUrlBuilder()
-  .parse("https://webigail.zthunworks.com/api/path?filter=hello")
-  .info();
-console.log(existingInfo);
+const info = new ZUrlBuilder().parse(url).info();
+console.log(info.hostname); // "api.example.com"
 ```
 
-## Data URLs
-
-Webigail also supports building and parsing data URLs.
+### Data URLs
 
 ```ts
 import { ZDataUrlBuilder, ZMimeTypeApplication } from "@zthun/webigail-url";
 
-const raw = require("my-data.json");
-const mimeType = ZMimeTypeApplication.JSON;
-const url = new ZDataUrlBuilder()
-  .mimeType(mimeType)
-  .buffer(Buffer.from(raw))
+const dataUrl = new ZDataUrlBuilder()
+  .mimeType(ZMimeTypeApplication.JSON)
+  .buffer(JSON.stringify({ message: "Hello" }))
   .encode("base64")
   .build();
-console.log(url);
+
+const { buffer } = new ZDataUrlBuilder().parse(dataUrl).info();
+console.log(new TextDecoder().decode(buffer)); // {"message":"Hello"}
 ```
+
+## Features
+
+| Feature                            | Description                                             |
+| ---------------------------------- | ------------------------------------------------------- |
+| [URLs](./src/url/README.md)        | Build and parse URLs or generate common service links.  |
+| [Data URLs](./src/data/README.md)  | Encode text and parse data URLs.                        |
+| [MIME types](./src/mime/README.md) | Use media type constants and the supported type lookup. |
