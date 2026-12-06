@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [5.2.0](https://github.com/zthun/webigail/compare/v5.1.1...v5.2.0) (2026-12-06)
+
+### Features
+
+- add linkedin support for url building ([87d2079](https://github.com/zthun/webigail/commit/87d207912463fa7b28362804df4a32a0c0c01374))
+
 ## [5.1.1](https://github.com/zthun/webigail/compare/v5.1.0...v5.1.1) (2026-11-28)
 
 **Note:** Version bump only for package @zthun/webigail-url
