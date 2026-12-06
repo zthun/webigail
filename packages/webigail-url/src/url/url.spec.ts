@@ -294,6 +294,24 @@ describe("ZUrlBuilder", () => {
     });
   });
 
+  describe("LinkedIn", () => {
+    it("returns the base LinkedIn url.", () => {
+      expect(createTestTarget().linkedIn().build()).toEqual(
+        ZUrlBuilder.UrlLinkedIn,
+      );
+    });
+
+    it("returns an individuals LinkedIn url.", () => {
+      const who = "john-doe";
+      const expected = createTestTarget()
+        .parse(ZUrlBuilder.UrlLinkedIn)
+        .append("in")
+        .append(who)
+        .build();
+      expect(createTestTarget().linkedIn(who).build()).toEqual(expected);
+    });
+  });
+
   describe("YouTube", () => {
     it("returns the base YouTube url.", () => {
       expect(createTestTarget().youTube().build()).toEqual(
