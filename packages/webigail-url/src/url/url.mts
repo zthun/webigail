@@ -77,6 +77,13 @@ export class ZUrlBuilder {
   public static UrlGithub = "https://github.com";
 
   /**
+   * The URL to LinkedIn.
+   *
+   * Mostly used to link from resume like sites.
+   */
+  public static UrlLinkedIn = "https://linkedin.com";
+
+  /**
    * The URL to youtube.
    *
    * This is mostly used to embed videos.
@@ -302,6 +309,20 @@ export class ZUrlBuilder {
     }
 
     return current;
+  }
+
+  /**
+   * Sets the URL to the LinkedIn home page or an individual profile.
+   *
+   * @param who -
+   *        The optional profile identifier.
+   *
+   * @returns
+   *        This object.
+   */
+  public linkedIn(who?: string): this {
+    const current = this.parse(ZUrlBuilder.UrlLinkedIn);
+    return who ? current.append("in").append(who) : current;
   }
 
   /**
