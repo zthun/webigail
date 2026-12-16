@@ -3468,14 +3468,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@zthun/webigail-http@npm:^5.2.0, @zthun/webigail-http@workspace:packages/webigail-http":
+"@zthun/webigail-http@npm:^5.2.1, @zthun/webigail-http@workspace:packages/webigail-http":
   version: 0.0.0-use.local
   resolution: "@zthun/webigail-http@workspace:packages/webigail-http"
   dependencies:
     "@zthun/helpful-fn": "npm:^11.3.1"
     "@zthun/janitor-ts-config": "npm:^21.2.8"
     "@zthun/janitor-vite": "npm:^21.2.10"
-    "@zthun/webigail-url": "npm:^5.2.0"
+    "@zthun/webigail-url": "npm:^5.2.1"
     cross-fetch: "npm:^4.1.0"
     lodash-es: "npm:^4.18.1"
     msw: "npm:^3.0.11"
@@ -3494,7 +3494,7 @@ __metadata:
     "@nestjs/testing": "npm:^12.7.0"
     "@zthun/janitor-ts-config": "npm:^21.2.8"
     "@zthun/janitor-vite": "npm:^21.2.10"
-    "@zthun/webigail-http": "npm:^5.2.0"
+    "@zthun/webigail-http": "npm:^5.2.1"
     reflect-metadata: "npm:^0.2.2"
     rxjs: "npm:^7.8.2"
     typescript: "npm:^6.0.3"
@@ -3516,15 +3516,15 @@ __metadata:
     "@zthun/helpful-query": "npm:^11.3.1"
     "@zthun/janitor-ts-config": "npm:^21.2.8"
     "@zthun/janitor-vite": "npm:^21.2.10"
-    "@zthun/webigail-http": "npm:^5.2.0"
-    "@zthun/webigail-url": "npm:^5.2.0"
+    "@zthun/webigail-http": "npm:^5.2.1"
+    "@zthun/webigail-url": "npm:^5.2.1"
     typescript: "npm:^6.0.3"
     vite: "npm:^8.4.4"
     vitest: "npm:^5.1.2"
   languageName: unknown
   linkType: soft
 
-"@zthun/webigail-url@npm:^5.2.0, @zthun/webigail-url@workspace:packages/webigail-url":
+"@zthun/webigail-url@npm:^5.2.1, @zthun/webigail-url@workspace:packages/webigail-url":
   version: 0.0.0-use.local
   resolution: "@zthun/webigail-url@workspace:packages/webigail-url"
   dependencies:
