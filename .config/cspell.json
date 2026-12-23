@@ -14,13 +14,14 @@
     "nestjs",
     "npmrc",
     "pikachu",
+    "Preapproved",
     "upsert",
     "upserted",
     "webigail",
     "zthun",
     "zthunworks"
   ],
- "dictionaries": [
+  "dictionaries": [
     "bash",
     "companies",
     "css",
