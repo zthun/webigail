@@ -1,6 +1,6 @@
 {
   "name": "@zthun/webigail-url",
-  "version": "5.2.2",
+  "version": "5.2.3",
   "description": "Url parsing and building.",
   "author": "Anthony Bonta",
   "license": "MIT",
