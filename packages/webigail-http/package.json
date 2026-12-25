@@ -25,14 +25,14 @@
     "access": "public"
   },
   "dependencies": {
-    "@zthun/helpful-fn": "^11.3.2",
+    "@zthun/helpful-fn": "^11.3.3",
     "@zthun/webigail-url": "^5.2.2",
     "cross-fetch": "^4.1.0",
     "lodash-es": "^4.18.1"
   },
   "devDependencies": {
     "@zthun/janitor-ts-config": "^21.2.8",
-    "@zthun/janitor-vite": "^21.2.10",
+    "@zthun/janitor-vite": "^21.2.13",
     "msw": "^3.0.13",
     "typescript": "^6.0.3",
     "vite": "^8.4.5",
